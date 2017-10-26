@@ -49,7 +49,7 @@ For complex data structures you can use . notation.  With this you can access
 ## Control Structures
 
 ### IF
-
+if tags accept and,or,and not however they do not accept parenthesis to order priority  
 '{% if _expression_ }%
 {%elif _expression_%}
 {%else%}
