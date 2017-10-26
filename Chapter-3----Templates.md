@@ -58,7 +58,9 @@ if tags accept and,or,and not however they do not accept parenthesis to order pr
 
 ### FOR
 
-{%for item in item_list%}
+{%for item in item_list%}  
+
+{%empty%} _what to do if item_list is empty_
 {%endfor%}
 
 
