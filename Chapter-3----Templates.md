@@ -1,6 +1,6 @@
 # Templates
 
-[Django Templating Language](https://docs.djangoproject.com/en/1.7/topics/templates/)
+[Django Templating Language](https://docs.djangoproject.com/en/1.7/topics/templates/)  
 [Jinja](http://jinja.pocoo.org/docs/2.9/templates/)
 
 ##Expressing a Template
