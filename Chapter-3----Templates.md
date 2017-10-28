@@ -63,6 +63,42 @@ if tags accept and,or,and not however they do not accept parenthesis to order pr
 {%empty%} _what to do if item_list is empty_
 {%endfor%}
 
+forloop.counter = variable ref the current num of loops.  one-indexed
+forloop.revcounter = ref the remaining # of loops till end.  last loop=1
+forloop.first and forloop.last = Bool for first or last loop
+
+##Filters
+
+filters are functions.  they are applied to a variable with the | command.  if there are args they come after a :
+
+lower = convert str to lower case  
+addslashes = adds a backslash before any backslash,single quote, or double quote.  useful for escaping
+date = formats a date or datetime object
+length = length of object
+
+##Template Loading  
+
+in the Settings.py there are some control variables for templates:
+
+Backend = which template language to use
+DIRS = list of directories where the engine should look for templates
+APP_DIRS = should engine look for templates inside installed apps
+
+get_template() is a providing function that can be used to load a template by name.  it locates the templates first based on App template folders then by any entries in the DIR.
+
+to use get_template():  from django.template.loaders import get_template
+
+render() is a django shortcut to do all these in one line
+from django.shortcuts import render
+render(_http request_,_template name_,_Dict_)
+
+##The include tag##
+allows an import of a template into this template
+
+
+
+
+
 
 
 
