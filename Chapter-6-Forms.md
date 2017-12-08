@@ -17,6 +17,17 @@ calls.  GETs being an empty form and POST being a submittal.
         return HttpResponseRedirect('/contact/thanks/')
         else:
             form = ContactForm()
-        return render(request,'contact_form.html',{'form':form})`  
+        return render(request,'contact_form.html',{'form':form})` 
+
+The form is a class setup like a Model
+    `from django import forms
+
+    class ContactForm(forms.Form):
+        subject = forms.CharField()
+        email = forms.EmailField(required=False)
+        message = forms.CharField(widget = forms.Textarea)`
+
+The Field classes represent the validation logic, for example, what to expect for an Email field.  
+The widget represent the presentation of that field
 
 
