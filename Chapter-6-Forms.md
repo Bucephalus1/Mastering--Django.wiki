@@ -30,4 +30,29 @@ The form is a class setup like a Model
 The Field classes represent the validation logic, for example, what to expect for an Email field.  
 The widget represent the presentation of that field
 
+## Form Validation ##
+
+example:
+    `from django import forms
+
+class ContactForm(forms.Form):
+    subject = forms.CharField(max_length=100)
+    email = forms.EmailField(required=False)
+    message = forms.CharField(widget = forms.Textarea)
+
+    def clean_message(self):
+        message = self.cleaned_data['message']
+        num_words = len(message.split())
+        if num_words < 4:
+            raise forms.ValidationError("Not enough words")
+        return message`
+
+django form system looks for any method whose name starts with clean_ and ends with the name of the field.  if method exists, it's called during validation.  For example, clean_message() will be called after the default validation logic for a given field
+
+## Labels ##
+
+labels default the field name with capital letter and _ are spaces just like verbose_name in models
+   
+
+
 
